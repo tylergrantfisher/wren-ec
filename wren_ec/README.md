@@ -18,6 +18,8 @@ KiCad 10 project for the Wren EC, a 34-key EC (Topre-style) split keyboard.
 | `plate/` | Top switch plate: 1.6 mm FR4 KiCad board, 17 DynaCap housing cutouts, 18 × Ø1.6 M2 tap holes, wren art on the silkscreen. `wren_ec_plate.dxf` (Edge.Cuts, mm) for laser-cut metal; `wren_ec_plate.svg` render. |
 | `bottom/` | Bottom plate: 1.6 mm, same outline and holes, a window under the SWD header and BOOT0 jumper, a 3 mm hole to press reset. `wren_ec_bottom.dxf`; `wren_ec_bottom.svg` (seen from below). |
 | `tools/screws/` | `candidates.py` (free spots between keys: copper, back parts, housing outlines), `positions.json`, `add_screws.py` (symbols + footprints). |
+| `production/` | Fab outputs from `tools/fab/`: `gerbers/*.zip` (one per board: both PCBs, both plates, both bottoms; JLCPCB settings, PTH/NPTH drills separate) and `assembly/` (JLC BOM + CPL per PCB, and `*_pin1.png` maps of the bottom side with pin 1 marked). |
+| `tools/fab/` | `gerbers.sh` (Gerbers + drills, zipped), `assembly.sh` → `jlc.py` (BOM grouped by LCSC number; CPL; skips DNP and parts with no LCSC number), `pin1dump.py` + `pin1map.py` (pin-1 maps). |
 | `tools/render/` | `render.sh` → `render.py`: README renders of both halves, path-traced with Mitsuba 3 from the GLB boards (`kicad-cli pcb export glb`) plus modelled plates, DynaCap housings, sliders and keycaps. |
 | `art/wren.svg` | The wren drawing used on the plate silkscreen. |
 | `tools/plates/` | `art.py` (wren SVG → polygon), `gen_plates.py` (builds both plates from `wren_ec.kicad_pcb`), `dumpgeo.py` + `check.py` (the plate checks below). |
@@ -40,9 +42,17 @@ Matrix:
 
 ## Next steps
 
-1. Open the board in KiCad and review it by eye (3D view, part heights against the bottom-plate standoff).
-2. Measure a DynaCap housing to settle the plate-to-PCB gap, and with it the H1–H5 standoff length (see Plates).
-3. Review the right half in KiCad too, especially the controller strip, which was routed separately.
+1. Check stock for the LCSC parts on the day you order (STM32F401CBU6, OPA350 and the PJ-320D TRRS jack are the likeliest to be short).
+2. Upload `production/gerbers/wren_ec_left.zip` (4 layers, 1.6 mm), then `production/assembly/wren_ec_left_bom.csv` + `_cpl.csv` for **bottom-side** assembly. In JLC's placement preview, compare every part's pin 1 with `wren_ec_left_pin1.png` and rotate any that differ: the CPL carries KiCad's rotations, and JLC's footprints often disagree for bottom-side parts. Same for the right half.
+3. Decide how the M2 screws thread into the FR4 top plate (Ø1.6 holes; JLC does not tap): tap M2 by hand, press in threaded inserts, or cut a metal plate from the DXF and have it tapped.
+4. Measure a DynaCap housing to settle the plate-to-PCB gap, and with it screw and H1–H5 standoff lengths (see Plates).
+
+Pre-order checks done (December 2026):
+- Pinouts of U1 (STM32F401, UFQFPN48), U2 (74HC4051), U3 (OPA350), U5 (XC6206) and D1 (PRTR5V0U2X) checked pin by pin against the datasheets: power, ground, USB D−/D+ on PA11/PA12, HSE on PH0/PH1, mux address/enable/common, op-amp inputs and output.
+- Gerber drill files match the boards exactly: left 121 plated (112 vias + 9 pads) and 22 unplated holes, right 118 + 22; plates 18 × Ø1.6; bottoms 5 × Ø2.2; plate silkscreen 16 regions (the wren).
+- USB-C: the receptacle front sits 0.16 mm past the top edge on both halves.
+- TRRS jack (J2): moved 0.45 mm towards the side edge on both halves so a plug seats fully. Its front is now 0.22 mm inside the edge (fab outline); before it was 0.67 mm. That puts its GND pad 0.32 mm from the edge, so `wren_ec.kicad_dru` / `right/wren_ec_right.kicad_dru` allow 0.3 mm edge clearance for J2 only (JLC's minimum); everything else keeps 0.5 mm. Checked by tightening the rule to 0.4 mm: DRC then flags J2. The move put J2's Ø1.5 plastic-peg hole 0.05 mm from an In1 trace (AMUX_SEL_2 left, ADC right), so that trace now jogs 0.3 mm around it (0.35 / 0.31 mm hole clearance). DRC with parity afterwards: 0 errors, 0 unconnected, 0 parity issues on both halves.
+- SW1 (BOOT0 header) is not assembled. If you fit a standard header, its pins reach 8.6 mm below the PCB, about 1 mm past the bottom plate: trim them or use short feet.
 
 ## Parts and build choices
 

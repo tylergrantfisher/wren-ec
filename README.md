@@ -17,6 +17,8 @@ Wren EC is a column-stagger split keyboard with electrostatic capacitive (EC) sw
 | Right PCB | `wren_ec/right/wren_ec_right.kicad_pcb` | Its own project. Mirrored, except the controller block is moved rather than mirrored. |
 | Top plates | `wren_ec/plate/`, `wren_ec/right/plate/` | **1.6 mm**, DynaCap cutouts. Order as FR4 (the `.kicad_pcb`), or cut aluminium/steel from the `.dxf`. |
 | Bottom plates | `wren_ec/bottom/`, `wren_ec/right/bottom/` | 1.6 mm. A window under the SWD/BOOT0 headers and a hole to press reset. |
+| Gerbers | `wren_ec/production/gerbers/*.zip` | One zip per board, ready to upload to JLCPCB. |
+| Assembly | `wren_ec/production/assembly/` | JLC BOM + CPL per PCB (bottom side), and pin-1 maps to check JLC's placement preview against. |
 
 Use the 1.6 mm DynaCap plate as drawn. It is **not** an OEM 1.2 mm plate, so DynaCap's housing gaskets are not needed.
 

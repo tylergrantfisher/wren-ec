@@ -1,4 +1,5 @@
-# wren-final.svg (viewBox 100, drawn 18 mm) -> polygons in mm centred on (0,0), y down
+# art/wren.svg (viewBox 100) -> plate silkscreen polygons in mm, centred on (0,0), y down.
+# usage: art.py art/wren.svg art.json 21.6     (last argument: drawn size in mm; the plates use 21.6)
 import re, json, sys
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import unary_union

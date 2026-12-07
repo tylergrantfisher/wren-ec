@@ -18,6 +18,7 @@ KiCad 10 project for the Wren EC, a 34-key EC (Topre-style) split keyboard.
 | `plate/` | Top switch plate: 1.6 mm FR4 KiCad board, 17 DynaCap housing cutouts, 18 × Ø1.6 M2 tap holes, wren art and "Wren EC" on the silkscreen. `wren_ec_plate.dxf` (Edge.Cuts, mm) for laser-cut metal; `wren_ec_plate.svg` render. |
 | `bottom/` | Bottom plate: 1.6 mm, same outline and holes, a window under the SWD header and BOOT0 jumper, a 3 mm hole to press reset. `wren_ec_bottom.dxf`; `wren_ec_bottom.svg` (seen from below). |
 | `tools/screws/` | `candidates.py` (free spots between keys: copper, back parts, housing outlines), `positions.json`, `add_screws.py` (symbols + footprints). |
+| `art/wren.svg` | The wren drawing used on the plate silkscreen. |
 | `tools/plates/` | `art.py` (wren SVG → polygon), `gen_plates.py` (builds both plates from `wren_ec.kicad_pcb`), `dumpgeo.py` + `check.py` (the plate checks below). |
 | `right/` | Right half: its own KiCad project (`wren_ec_right.*`), with a copy of the schematic (same netlist as the left), the mirrored and fully routed board, renders, and `plate/` + `bottom/` with DXFs. See "Right half" below. |
 | `tools/right/` | Scripts that built the right half from the left board, and its checks. Reference only. |
@@ -98,6 +99,17 @@ Stack-up: plate 1.6 mm → (DynaCap housings set the gap) → PCB, held by M2 ×
 - The bottom plate text is mirrored on B.Silkscreen, so it reads correctly from below.
 
 Order the plate as a 1.6 mm FR4 PCB (the .kicad_pcb), or send the DXF to a laser cutter for aluminium or steel. The DXF has cut lines only; the wren art is silkscreen and does not appear in it.
+
+Rebuilding the plates. The scripts run in KiCad's Python (`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3` on macOS); `art.py` and `check.py` also need `shapely`:
+
+```bash
+KICAD_PY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
+python3 tools/plates/art.py art/wren.svg /tmp/art.json 21.6
+$KICAD_PY tools/plates/gen_plates.py "$PWD/wren_ec.kicad_pcb" /tmp/art.json "$PWD" left
+$KICAD_PY tools/plates/gen_plates.py "$PWD/right/wren_ec_right.kicad_pcb" /tmp/art.json "$PWD/right" right
+```
+
+Then export each plate's Edge.Cuts to DXF with `kicad-cli pcb export dxf --layers Edge.Cuts --output-units mm`. To check: run `dumpgeo.py` (board, plate, bottom, geo.json), then run `check.py` in the folder that holds `geo.json`.
 
 ## Right half
 

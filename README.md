@@ -61,23 +61,32 @@ The housings set the gap between plate and PCB. Screws go up through the PCB int
 
 | Part | Amount | Details |
 |---|---|---|
-| M2 × 7.6 mm low-profile screws | 26 | PCB to plate at H6–H18, 13 per half. [DynaCap hardware kit](https://omnitype.com/products/dynacap-hardware-kit), or M2 × 8. |
+| M2 × 7.6 mm low-profile screws | 26 | PCB to plate at H6–H18, 13 per half. [DynaCap hardware kit](https://dynacap.io/products/dynacap-hardware-kit) in M2 (7.6 mm Torx, 50 per pack, $6.00; sold out on 7 December 2026), or M2 × 8. |
 | M2 male-female standoffs, 6 mm body | 10 | H1–H5, 5 per half. The male thread goes up through the PCB into the plate. Choose its length (about 1.6 + gap + 1.5 mm) once the gap is measured. Max OD 3.4 mm. |
 | M2 × 4 mm screws | 10 | Bottom plate onto the standoffs. |
 | TRRS cable | 1 | Don't plug or unplug it while USB is connected. |
 
 ### EC Parts
 
-[Omnitype DynaCap](https://omnitype.com/pages/dynacap):
+From [DynaCap](https://dynacap.io/pages/dynacap). Prices, pack sizes and stock are read from each product page on 7 December 2026 (USD). Check them again before ordering. Every key is 1u, so no 2u parts or stabilizers are needed.
 
-| Part | Amount |
-|---|---|
-| 1u housings | 34 |
-| 1u sliders (MX stem) | 34 |
-| Domes | 34 |
-| Conical springs | 34 |
-| Silencing rings, 0.5 mm | 34 |
+| Part | Variant | Needed | Pack | Packs | Price per pack | Subtotal |
+|---|---|---|---|---|---|---|
+| [1u housings](https://dynacap.io/products/dynacap-1u-housings) | Bone (unlubed) | 34 | 18 | 2 | $2.50 (sale, normally $5.00) | $5.00 |
+| [1u sliders](https://dynacap.io/products/dynacap-1u-slider) (MX stem) | DynaRed or Black | 34 | 18 | 2 | $5.00 | $10.00 |
+| [Domes (DOEMS)](https://dynacap.io/products/dynacap-doems) | Light 35 g or Heavy 55 g | 34 | 18 | 2 | $9.00 | $18.00 |
+| [Conical springs](https://dynacap.io/products/dynacap-conical-springs) | Nickel | 34 | 108 | 1 | $24.00 | $24.00 |
+| [Slider rings](https://dynacap.io/products/dynacap-slider-rings) | Silicone or Poron, 0.5 or 0.3 mm | 34 | 140 | 1 | $6.00 | $6.00 |
+| **Total** | | | | | | **$63.00** + shipping |
 
+Other variants and stock on 7 December 2026:
+- Housings: Black $5.50, Abyss $5.50, Pine $5.00 per pack of 18 (all in stock). In Black, the total is $69.00.
+- Sliders: Surf and Ember (also $5.00) are sold out.
+- Domes: Medium 45 g (18, $9.00) and Heavy-ish 52 g (72, $36.00) are sold out. Crazy Heavy 82 g comes only as a 72-pack ($36.00).
+- Screws: the [DynaCap hardware kit](https://dynacap.io/products/dynacap-hardware-kit) (50 per pack, $6.00) is **sold out in M2**; only M2.5 is in stock, which does not fit the M2 plate holes. Buy the M2 kit when it is back, or 26 M2 × 8 mm low-profile screws elsewhere (see Mounting).
+- Springs and rings only come in big packs, so they cost the most per key. One pack covers several boards.
+- Shipping is free only on domestic orders over $200, so expect to pay for it on this order.
+- Gaskets are not needed: they are for 1.2 mm OEM plates, and this plate is 1.6 mm.
 - The domes come in strips of 6 on a row grid. On this column-stagger layout, cut them into singles.
 - **Only MX-stem sliders work**, because the housings are turned 90° (the same orientation as [Tako](https://github.com/ssbb/tako/blob/main/docs/housing_orientation.md)). DynaCap sliders are MX-stem.
 

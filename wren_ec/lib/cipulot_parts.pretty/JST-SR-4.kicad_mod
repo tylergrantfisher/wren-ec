@@ -1,0 +1,216 @@
+(footprint "JST-SR-4"
+		(version 20260206)
+		(generator "pcbnew")
+		(generator_version "10.0")
+		(layer "F.Cu")
+		(uuid "6fbd62af-67f3-4958-8cec-097b138a7bd1")
+		(property "Reference" "REF**"
+			(at -0.000744 4.3625 0)
+			(layer "F.SilkS")
+			(uuid "67afc305-6245-4f16-873d-b8a39d17edf7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "JST"
+			(at 0 3.8375 0)
+			(layer "F.Fab")
+			(uuid "a9373b89-5299-4d83-8832-dcf04bcfbdba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bfa2a02a-d34d-4c89-b7e2-1968facf5a5d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "739aea46-42c6-4770-b931-415bfc45ddad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C145956"
+			(at -3.954886 -243.10056 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70212c3c-2c52-4d41-9331-867f66dec2a6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/08d8b70a-46e5-4d96-8917-17c086d2afad")
+		(sheetfile "EC60.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -3 -1.5625)
+			(end -2 -1.5625)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8a71a763-409b-4de5-9056-d6bc1640e7b1")
+		)
+		(fp_line
+			(start -3 0.8375)
+			(end -3 -1.5625)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4fb5c5cb-9101-47d5-9df7-12fbcbdc2b56")
+		)
+		(fp_line
+			(start 2 -1.5625)
+			(end 3 -1.5625)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "105b2ca9-7a75-419b-a952-02ab09d0c645")
+		)
+		(fp_line
+			(start 2 2.6375)
+			(end -2 2.6375)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "6168e8cf-c625-4c82-b605-7fe063c0a849")
+		)
+		(fp_line
+			(start 3 -1.5625)
+			(end 3 0.8375)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1b95017e-c7cc-48c5-bd37-376f3cba0bd4")
+		)
+		(fp_line
+			(start -3 -1.5625)
+			(end 3 -1.5625)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "2f6c20e2-ce35-4e68-8279-f13d780bb3de")
+		)
+		(fp_line
+			(start -3 2.6375)
+			(end -3 -1.5625)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "bfa47ac2-390b-41d1-bee2-e4392185a464")
+		)
+		(fp_line
+			(start 3 -1.5625)
+			(end 3 2.6375)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ba33fea5-8711-4ae1-a248-1a074ead686e")
+		)
+		(fp_line
+			(start 3 2.6375)
+			(end -3 2.6375)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "a06204da-44ea-47fc-9a28-553cd49e35d6")
+		)
+		(pad "" smd rect
+			(at -2.8 1.9375)
+			(size 1.2 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(uuid "4a25b6c5-ba75-49fa-b5cd-974aafdc757c")
+		)
+		(pad "" smd rect
+			(at 2.8 1.9375)
+			(size 1.2 1.8)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(uuid "c88c456b-ea61-4eb9-affe-a91e7bfc1c1a")
+		)
+		(pad "1" smd rect
+			(at -1.5 -1.9375)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(pinfunction "Pin_1")
+			(pintype "passive")
+			(uuid "450ca1a1-d979-4acf-8e55-46f4b3947a26")
+		)
+		(pad "2" smd rect
+			(at -0.5 -1.9375)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(pinfunction "Pin_2")
+			(pintype "passive")
+			(uuid "792f81fe-48e9-4d51-a0c6-63c34e40197c")
+		)
+		(pad "3" smd rect
+			(at 0.5 -1.9375)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(pinfunction "Pin_3")
+			(pintype "passive")
+			(uuid "2fa84644-a148-4315-addd-a3096abd994c")
+		)
+		(pad "4" smd rect
+			(at 1.5 -1.9375)
+			(size 0.6 1.55)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(pinfunction "Pin_4")
+			(pintype "passive")
+			(zone_connect 2)
+			(uuid "be90394a-bee1-470f-94ac-6079ac6da406")
+		)
+		(embedded_fonts no)
+		(model "${KICAD6_3DMODEL_DIR}/cipulot_parts.3dshapes/JST_SM04B-SRSS-TB(LF)(SN).step"
+			(offset
+				(xyz 0 1.85 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)

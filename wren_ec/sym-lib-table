@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "cipulot_parts")(type "KiCad")(uri "${KIPRJMOD}/lib/cipulot_parts.kicad_sym")(options "")(descr ""))
+  (lib (name "burrbrown")(type "KiCad")(uri "${KIPRJMOD}/lib/burrbrown.kicad_sym")(options "")(descr ""))
+)

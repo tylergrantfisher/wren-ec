@@ -1,0 +1,355 @@
+{
+    "manufacturer": "Wren EC",
+    "keyboard_name": "Wren EC",
+    "maintainer": "wren-ec",
+    "processor": "STM32F401",
+    "board": "GENERIC_STM32_F401XC",
+    "bootloader": "stm32-dfu",
+    "usb": {
+        "vid": "0x5752",
+        "pid": "0x4543",
+        "device_version": "1.0.0"
+    },
+    "diode_direction": "COL2ROW",
+    "features": {
+        "bootmagic": false,
+        "console": true,
+        "extrakey": true,
+        "mousekey": true,
+        "nkro": true
+    },
+    "split": {
+        "enabled": true,
+        "serial": {
+            "driver": "usart",
+            "pin": "A2"
+        },
+        "transport": {
+            "watchdog": true
+        },
+        "usb_detect": {
+            "enabled": true
+        }
+    },
+    "build": {
+        "lto": true
+    },
+    "layouts": {
+        "LAYOUT_split_3x5_2_wren": {
+            "layout": [
+                {
+                    "matrix": [
+                        0,
+                        2
+                    ],
+                    "x": 2.0,
+                    "y": 0.263,
+                    "label": "LK1"
+                },
+                {
+                    "matrix": [
+                        0,
+                        3
+                    ],
+                    "x": 3.0,
+                    "y": 0.0,
+                    "label": "LK2"
+                },
+                {
+                    "matrix": [
+                        0,
+                        4
+                    ],
+                    "x": 4.0,
+                    "y": 0.263,
+                    "label": "LK3"
+                },
+                {
+                    "matrix": [
+                        0,
+                        5
+                    ],
+                    "x": 5.0,
+                    "y": 0.263,
+                    "label": "LK4"
+                },
+                {
+                    "matrix": [
+                        3,
+                        5
+                    ],
+                    "x": 8.0,
+                    "y": 0.263,
+                    "label": "RK4"
+                },
+                {
+                    "matrix": [
+                        3,
+                        4
+                    ],
+                    "x": 9.0,
+                    "y": 0.263,
+                    "label": "RK3"
+                },
+                {
+                    "matrix": [
+                        3,
+                        3
+                    ],
+                    "x": 10.0,
+                    "y": 0.0,
+                    "label": "RK2"
+                },
+                {
+                    "matrix": [
+                        3,
+                        2
+                    ],
+                    "x": 11.0,
+                    "y": 0.263,
+                    "label": "RK1"
+                },
+                {
+                    "matrix": [
+                        1,
+                        0
+                    ],
+                    "x": 0.0,
+                    "y": 2.0,
+                    "label": "LK5"
+                },
+                {
+                    "matrix": [
+                        1,
+                        1
+                    ],
+                    "x": 1.0,
+                    "y": 1.842,
+                    "label": "LK6"
+                },
+                {
+                    "matrix": [
+                        1,
+                        2
+                    ],
+                    "x": 2.0,
+                    "y": 1.263,
+                    "label": "LK7"
+                },
+                {
+                    "matrix": [
+                        1,
+                        3
+                    ],
+                    "x": 3.0,
+                    "y": 1.0,
+                    "label": "LK8"
+                },
+                {
+                    "matrix": [
+                        1,
+                        4
+                    ],
+                    "x": 4.0,
+                    "y": 1.263,
+                    "label": "LK9"
+                },
+                {
+                    "matrix": [
+                        1,
+                        5
+                    ],
+                    "x": 5.0,
+                    "y": 1.263,
+                    "label": "LK10"
+                },
+                {
+                    "matrix": [
+                        4,
+                        5
+                    ],
+                    "x": 8.0,
+                    "y": 1.263,
+                    "label": "RK10"
+                },
+                {
+                    "matrix": [
+                        4,
+                        4
+                    ],
+                    "x": 9.0,
+                    "y": 1.263,
+                    "label": "RK9"
+                },
+                {
+                    "matrix": [
+                        4,
+                        3
+                    ],
+                    "x": 10.0,
+                    "y": 1.0,
+                    "label": "RK8"
+                },
+                {
+                    "matrix": [
+                        4,
+                        2
+                    ],
+                    "x": 11.0,
+                    "y": 1.263,
+                    "label": "RK7"
+                },
+                {
+                    "matrix": [
+                        4,
+                        1
+                    ],
+                    "x": 12.0,
+                    "y": 1.842,
+                    "label": "RK6"
+                },
+                {
+                    "matrix": [
+                        4,
+                        0
+                    ],
+                    "x": 13.0,
+                    "y": 2.0,
+                    "label": "RK5"
+                },
+                {
+                    "matrix": [
+                        2,
+                        1
+                    ],
+                    "x": 1.0,
+                    "y": 2.846,
+                    "label": "LK11"
+                },
+                {
+                    "matrix": [
+                        2,
+                        2
+                    ],
+                    "x": 2.0,
+                    "y": 2.267,
+                    "label": "LK12"
+                },
+                {
+                    "matrix": [
+                        2,
+                        3
+                    ],
+                    "x": 3.0,
+                    "y": 2.0,
+                    "label": "LK13"
+                },
+                {
+                    "matrix": [
+                        2,
+                        4
+                    ],
+                    "x": 4.0,
+                    "y": 2.267,
+                    "label": "LK14"
+                },
+                {
+                    "matrix": [
+                        2,
+                        5
+                    ],
+                    "x": 5.0,
+                    "y": 2.267,
+                    "label": "LK15"
+                },
+                {
+                    "matrix": [
+                        5,
+                        5
+                    ],
+                    "x": 8.0,
+                    "y": 2.267,
+                    "label": "RK15"
+                },
+                {
+                    "matrix": [
+                        5,
+                        4
+                    ],
+                    "x": 9.0,
+                    "y": 2.267,
+                    "label": "RK14"
+                },
+                {
+                    "matrix": [
+                        5,
+                        3
+                    ],
+                    "x": 10.0,
+                    "y": 2.0,
+                    "label": "RK13"
+                },
+                {
+                    "matrix": [
+                        5,
+                        2
+                    ],
+                    "x": 11.0,
+                    "y": 2.267,
+                    "label": "RK12"
+                },
+                {
+                    "matrix": [
+                        5,
+                        1
+                    ],
+                    "x": 12.0,
+                    "y": 2.846,
+                    "label": "RK11"
+                },
+                {
+                    "matrix": [
+                        2,
+                        7
+                    ],
+                    "x": 4.374,
+                    "y": 3.353,
+                    "label": "LK17",
+                    "r": -12,
+                    "rx": 4.874,
+                    "ry": 3.853
+                },
+                {
+                    "matrix": [
+                        2,
+                        6
+                    ],
+                    "x": 5.5,
+                    "y": 3.263,
+                    "label": "LK16"
+                },
+                {
+                    "matrix": [
+                        5,
+                        6
+                    ],
+                    "x": 7.5,
+                    "y": 3.263,
+                    "label": "RK16"
+                },
+                {
+                    "matrix": [
+                        5,
+                        7
+                    ],
+                    "x": 8.626,
+                    "y": 3.353,
+                    "label": "RK17",
+                    "r": 12,
+                    "rx": 9.126,
+                    "ry": 3.853
+                }
+            ]
+        }
+    }
+}

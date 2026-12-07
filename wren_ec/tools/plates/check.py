@@ -40,7 +40,7 @@ sc={r:min(Point(x,y).distance(c) for c in cut)-0.8 for r,x,y in pcb['holes']}
 chk('tap hole (1.6) to nearest cutout >= 0.8 mm of plate', all(v>=0.8 for v in sc.values()), 'min %.2f mm (%s)'%(min(sc.values()),min(sc,key=sc.get)))
 BOT={'H1','H2','H3','H4','H5'}
 # art
-art=unary_union([Polygon(s) for s in g['plate']['silk']])
+art=unary_union([Polygon(s['outer'],s['holes']) for s in g['plate']['silk']])
 keep=min(art.distance(c) for c in cut)
 chk('wren art inside plate, >= 1 mm from cutouts and holes', outer.contains(art) and keep>=1.0 and all(art.distance(Point(x,y))>=1.1+1 for r,x,y in pcb['holes']), 'art %.1fx%.1f mm, %.2f mm from nearest cutout'%(art.bounds[2]-art.bounds[0],art.bounds[3]-art.bounds[1],keep))
 # ---------- bottom plate

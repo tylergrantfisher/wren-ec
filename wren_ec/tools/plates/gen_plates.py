@@ -58,10 +58,9 @@ for poly in art:
     for (x,y) in poly['outline'][:-1]: sps.Append(MM(AX+x),MM(AY+y))
     for h in poly['holes']:
         sps.NewHole()
-        for (x,y) in h[:-1]: sps.Append(MM(AX+x),MM(AY+y),0,0)
+        for (x,y) in h[:-1]: sps.Append(MM(AX+x),MM(AY+y),-1,-1)   # -1,-1 = the hole just opened (0,0 piled every hole into hole 0)
     sps.Fracture()
     s=pcbnew.PCB_SHAPE(p); s.SetShape(pcbnew.SHAPE_T_POLY); s.SetPolyShape(sps); s.SetFilled(True); s.SetWidth(0); s.SetLayer(pcbnew.F_SilkS); p.Add(s)
-t=pcbnew.PCB_TEXT(p); t.SetText('Wren EC'); t.SetPosition(V(AX,AY+12.0)); t.SetLayer(pcbnew.F_SilkS); t.SetTextSize(V(1.6,1.6)); t.SetTextThickness(MM(0.25)); p.Add(t)
 os.makedirs(os.path.join(OUT,'plate'),exist_ok=True); p.Save(os.path.join(OUT,'plate',NAME+'_plate.kicad_pcb'))
 # ---- bottom plate
 q=new_board(1.6); copy_outline(q); add_holes(q,'bottom',2.2)

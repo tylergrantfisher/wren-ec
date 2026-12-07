@@ -15,9 +15,10 @@ KiCad 10 project for the Wren EC, a 34-key EC (Topre-style) split keyboard.
 | `matrix.kicad_sch` | New. 17 keys K1–K17 on ROW0–2 × COL0–7, GND on each sense pad. |
 | `mounting.kicad_sch` | New. 18 × M2 holes: H1–H5 (bottom-plate standoffs and plate screws), H6–H18 (plate screws between keys). |
 | `wren_ec.kicad_pcb` | 4-layer board, synced with the schematic (0 parity issues), placed and fully routed: DRC 0 errors, 0 unconnected. Renders: `wren_ec-front.svg`, `-in1.svg`, `-in2.svg`, `-back.svg` (mirrored). |
-| `plate/` | Top switch plate: 1.6 mm FR4 KiCad board, 17 DynaCap housing cutouts, 18 × Ø1.6 M2 tap holes, wren art and "Wren EC" on the silkscreen. `wren_ec_plate.dxf` (Edge.Cuts, mm) for laser-cut metal; `wren_ec_plate.svg` render. |
+| `plate/` | Top switch plate: 1.6 mm FR4 KiCad board, 17 DynaCap housing cutouts, 18 × Ø1.6 M2 tap holes, wren art on the silkscreen. `wren_ec_plate.dxf` (Edge.Cuts, mm) for laser-cut metal; `wren_ec_plate.svg` render. |
 | `bottom/` | Bottom plate: 1.6 mm, same outline and holes, a window under the SWD header and BOOT0 jumper, a 3 mm hole to press reset. `wren_ec_bottom.dxf`; `wren_ec_bottom.svg` (seen from below). |
 | `tools/screws/` | `candidates.py` (free spots between keys: copper, back parts, housing outlines), `positions.json`, `add_screws.py` (symbols + footprints). |
+| `tools/render/` | `render.sh` → `render.py`: README renders of both halves, path-traced with Mitsuba 3 from the GLB boards (`kicad-cli pcb export glb`) plus modelled plates, DynaCap housings, sliders and keycaps. |
 | `art/wren.svg` | The wren drawing used on the plate silkscreen. |
 | `tools/plates/` | `art.py` (wren SVG → polygon), `gen_plates.py` (builds both plates from `wren_ec.kicad_pcb`), `dumpgeo.py` + `check.py` (the plate checks below). |
 | `right/` | Right half: its own KiCad project (`wren_ec_right.*`), with a copy of the schematic (same netlist as the left), the mirrored and fully routed board, renders, and `plate/` + `bottom/` with DXFs. See "Right half" below. |
@@ -123,7 +124,7 @@ How the board was made from the left one, with the mirror line at x = 137 mm so 
 
 Firmware: one build serves both halves; see "Firmware" below.
 
-Plates: `gen_plates.py … right` makes the right plates from the right board. The plate and bottom outlines are the exact mirror of the left ones. The wren art and "Wren EC" are not mirrored, so the bird faces the same way on both halves.
+Plates: `gen_plates.py … right` makes the right plates from the right board. The plate and bottom outlines are the exact mirror of the left ones. The wren art is not mirrored, so the bird faces the same way on both halves.
 
 ## Firmware
 

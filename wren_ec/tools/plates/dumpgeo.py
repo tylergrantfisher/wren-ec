@@ -9,7 +9,13 @@ def outline(path):
     silk=[]
     for d in b.GetDrawings():
         if isinstance(d,pcbnew.PCB_SHAPE) and d.GetLayerName()=='F.Silkscreen' and d.GetShape()==pcbnew.SHAPE_T_POLY:
-            s=d.GetPolyShape(); silk.append([(s.Outline(0).CPoint(k).x/1e6,s.Outline(0).CPoint(k).y/1e6) for k in range(s.Outline(0).PointCount())])
+            s=d.GetPolyShape().CloneDropTriangulation(); s.Unfracture()   # stored fractured (holes slit open); undo that
+            ring=lambda c:[(c.CPoint(k).x/1e6,c.CPoint(k).y/1e6) for k in range(c.PointCount())]
+            silk+=[{'outer':ring(s.Outline(i)),'holes':[ring(s.Hole(i,h)) for h in range(s.HoleCount(i))]} for i in range(s.OutlineCount())]
+        elif isinstance(d,pcbnew.PCB_TEXT) and d.GetLayerName()=='F.Silkscreen':   # text as filled outlines
+            s=pcbnew.SHAPE_POLY_SET(); d.TransformTextToPolySet(s,0,pcbnew.FromMM(0.005),pcbnew.ERROR_INSIDE); s.Simplify()
+            ring=lambda c:[(c.CPoint(k).x/1e6,c.CPoint(k).y/1e6) for k in range(c.PointCount())]
+            silk+=[{'outer':ring(s.Outline(i)),'holes':[ring(s.Hole(i,h)) for h in range(s.HoleCount(i))]} for i in range(s.OutlineCount())]
     return {'ok':ok,'polys':out,'npth':npth,'silk':silk}
 src=pcbnew.LoadBoard(sys.argv[1])
 pcb={'keys':[(f.GetReference(),f.GetPosition().x/1e6,f.GetPosition().y/1e6,f.GetOrientationDegrees()) for f in src.GetFootprints() if f.GetReference().startswith('K')],

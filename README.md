@@ -22,7 +22,7 @@ Prices were checked on 7 December 2026 and are in USD. Shipping is not included.
 
 | Item | Cost | Source |
 |---|---|---|
-| Electronic parts, both halves | $32.40 | LCSC, see [Components](#components) |
+| Electronic parts, both halves | $31.65 | LCSC, see [Components](#components) |
 | DynaCap switch parts, 34 keys | $63.00 | dynacap.io, see [Switch parts](#switch-parts) |
 | Screws, standoffs, TRRS cable | not priced | see [Mounting](#mounting) |
 | PCB fabrication and assembly | not priced | JLCPCB quote on upload |
@@ -61,14 +61,14 @@ Quantities are for one keyboard (both halves). Prices are LCSC unit prices at th
 | 1 kΩ resistor, 0402 | [C11702](https://www.lcsc.com/product-detail/C11702.html) | 2 | 100 | $0.001 | $0.10 |
 | 10 kΩ resistor, 0402 | [C25744](https://www.lcsc.com/product-detail/C25744.html) | 6 | 100 | $0.001 | $0.10 |
 | 4.7 kΩ resistor, 0402 | [C25900](https://www.lcsc.com/product-detail/C25900.html) | 2 | 100 | $0.0012 | $0.12 |
-| TL3342 reset switch | [C2886898](https://www.lcsc.com/product-detail/C2886898.html) | 2 | 2 | $0.584 | $1.17 |
+| XKB TS-1187A-B-A-B reset switch, 5.1 mm | [C318884](https://www.lcsc.com/product-detail/C318884.html) | 2 | 20 | $0.0198 | $0.40 |
 | STM32F401CBU6 microcontroller, QFN-48 | [C118825](https://www.lcsc.com/product-detail/C118825.html) | 2 | 2 | $8.67 | $17.33 |
 | 74HC4051 multiplexer, TSSOP-16 | [C5645](https://www.lcsc.com/product-detail/C5645.html) | 2 | 5 | $0.268 | $1.34 |
 | OPA350 op-amp, SOIC-8 | [C13388](https://www.lcsc.com/product-detail/C13388.html) | 2 | 2 | $2.50 | $5.00 |
 | XC6206 3.3 V regulator, SOT-23 | [C5446](https://www.lcsc.com/product-detail/C5446.html) | 2 | 5 | $0.131 | $0.66 |
-| USB-C receptacle | [C2909601](https://www.lcsc.com/product-detail/C2909601.html) | 2 | 5 | $0.300 | $1.50 |
+| SHOU HAN TYPE-C 16PIN 2MD(073) USB-C receptacle | [C2765186](https://www.lcsc.com/product-detail/C2765186.html) | 2 | 20 | $0.076 | $1.52 |
 | 8 MHz resonator | [C907975](https://www.lcsc.com/product-detail/C907975.html) | 2 | 5 | $0.175 | $0.88 |
-| **Total** | | | | | **$32.40** |
+| **Total** | | | | | **$31.65** |
 
 Not assembled:
 
@@ -79,8 +79,8 @@ Not assembled:
 
 Supply risk as of 7 December 2026:
 
-- The USB-C receptacle (C2909601) and reset switch (C2886898) are out of stock at both LCSC and JLCPCB. JLCPCB takes pre-orders with minimums of 30 and 16. Pre-order them, wait for restock, or substitute before ordering assembly.
-- The STM32F401CBU6 is the main cost: $17.33 of the $32.40.
+- The original USB-C receptacle (Xunpu TYPEC-312DSS-ACP16, C2909601) and reset switch (E-Switch TL3342F160QG, C2886898) went out of stock at LCSC and JLCPCB. They were replaced with the parts above, which LCSC had in stock in large quantities (about 1.09 million and 132,000). The switch fits the existing pads. The USB-C footprint changed: two surface-mount shell pads became through-hole slots. Details are in [`wren_ec/README.md`](./wren_ec/README.md#parts).
+- The STM32F401CBU6 is the main cost: $17.33 of the $31.65.
 - The parts cost for JLCPCB assembly will differ from LCSC prices. JLCPCB also adds setup and extended-part fees, which are not included here.
 
 ### Mounting
@@ -119,7 +119,7 @@ From [DynaCap](https://dynacap.io/pages/dynacap). Every key is 1u, so no 2u part
 
 Design notes and the checks behind each step are in [`wren_ec/README.md`](./wren_ec/README.md). Before ordering:
 
-1. Confirm stock for the LCSC parts, in particular the USB-C receptacle and reset switch.
+1. Confirm stock for the LCSC parts, in particular the STM32F401CBU6, OPA350 and PJ-320D.
 2. Upload the gerbers and assembly files to JLCPCB, and check part rotations in the placement preview against the pin-1 maps.
 3. Decide how the plate holes get M2 threads. FR4 can be tapped by hand. An aluminium plate can be tapped by the fab.
 4. Measure a DynaCap housing. The plate-to-PCB gap sets the screw and standoff lengths.

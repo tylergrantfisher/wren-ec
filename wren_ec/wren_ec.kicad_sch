@@ -8806,7 +8806,7 @@
 				)
 			)
 		)
-		(property "Value" "XUNPU-TYPEC-312DSS-ACP16"
+		(property "Value" "TYPE-C 16PIN 2MD(073)"
 			(at 69.215 38.1 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8816,7 +8816,7 @@
 				)
 			)
 		)
-		(property "Footprint" "cipulot_parts:XUNPU-TYPEC-312DSS-ACP16-Assembly"
+		(property "Footprint" "cipulot_parts:SHOUHAN-TYPEC-16PIN-2MD073"
 			(at 79.375 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -8848,7 +8848,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2909601"
+		(property "LCSC" "C2765186"
 			(at 79.375 36.83 0)
 			(hide yes)
 			(show_name no)

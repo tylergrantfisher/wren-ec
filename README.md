@@ -25,7 +25,48 @@ Prices were checked on 7 December 2026 and are in USD. Shipping is not included.
 | Electronic parts, both halves | $31.65 | LCSC, see [Components](#components) |
 | DynaCap switch parts, 34 keys | $63.00 | dynacap.io, see [Switch parts](#switch-parts) |
 | Screws, standoffs, TRRS cable | not priced | see [Mounting](#mounting) |
-| PCB fabrication and assembly | not priced | JLCPCB quote on upload |
+| JLCPCB order: PCBs, assembly and plates | about $235 | estimate, see [JLCPCB order](#jlcpcb-order); includes the electronic parts |
+
+The LCSC total is what the parts cost if bought separately. A JLCPCB assembly order buys the parts itself, so the two figures are alternatives, not additions.
+
+### JLCPCB order
+
+This is an estimate from JLCPCB's quote form and published fee table, checked on 7 December 2026. JLCPCB gives an exact assembly quote only after the Gerbers are uploaded, which has not been done.
+
+The order assumed here is, for each half, 5 PCBs with 2 of them assembled. Two is JLCPCB's minimum for assembly, so this order yields parts for two keyboards. The four plates (top and bottom, each half) are ordered as plain 2-layer PCBs, 5 of each.
+
+The boards qualify for Economic PCBA: parts on one side only, 4 layers, 1.6 mm, nothing smaller than 0402, and 0.5 mm pin pitch at the finest.
+
+Per half:
+
+| Item | Cost | Notes |
+|---|---|---|
+| 4-layer PCB, 135 × 86.46 mm, 5 boards | $32.30 | $25 engineering fee plus $7.30 for the boards |
+| Parts at JLCPCB prices | $27.59 | Includes JLCPCB's attrition spares and per-part minimums |
+| Setup and stencil | $9.71 | $8.18 setup, $1.53 stencil |
+| Solder joints | $0.61 | 191 joints per board at $0.0016 |
+| Extended part fees | $24.56 | 8 Extended parts at $3.07 each |
+| X-ray inspection | $3.28 | For the STM32's QFN package. May not be charged. |
+| Through-hole pre-reflow | $0.13 | USB-C shell legs. May not be charged. |
+| **Per half** | **$98.18** | |
+
+Whole order:
+
+| Item | Cost |
+|---|---|
+| Left and right halves | $196.36 |
+| Four plates, 2-layer, 5 each at $9.70 | $38.80 |
+| **Total** | **$235.16** |
+
+Without the X-ray and pre-reflow fees, the total is $228.34. Shipping is extra; the quote form estimated about $25 by UPS for a single board order, and the full order weighs more. Coupons are not applied.
+
+Part availability at JLCPCB:
+
+- All 20 assembled parts were in stock. 12 are Basic parts with no extra fee.
+- The 8 Extended parts are the PRTR5V0U2X, fuse, PJ-320D, STM32F401CBU6, 74HC4051, OPA350, 8 MHz resonator and USB-C receptacle.
+- Stock is lowest for the STM32F401CBU6 (841) and the PJ-320D (1,709). Check both again before ordering.
+
+The largest costs are the STM32s and the Extended-part fees, which are paid once for the left order and again for the right. Putting both halves on one 135 × 173 mm panel, inside JLCPCB's 250 × 250 mm assembly limit, would pay the setup, Extended and engineering fees once, saving about $59 before any change in board price. That needs a panelized Gerber and a combined BOM and placement file, which have not been made.
 
 ## Bill of Materials
 
@@ -81,7 +122,7 @@ Supply risk as of 7 December 2026:
 
 - The original USB-C receptacle (Xunpu TYPEC-312DSS-ACP16, C2909601) and reset switch (E-Switch TL3342F160QG, C2886898) went out of stock at LCSC and JLCPCB. They were replaced with the parts above, which LCSC had in stock in large quantities (about 1.09 million and 132,000). The switch fits the existing pads. The USB-C footprint changed: two surface-mount shell pads became through-hole slots. Details are in [`wren_ec/README.md`](./wren_ec/README.md#parts).
 - The STM32F401CBU6 is the main cost: $17.33 of the $31.65.
-- The parts cost for JLCPCB assembly will differ from LCSC prices. JLCPCB also adds setup and extended-part fees, which are not included here.
+- JLCPCB charges its own part prices plus setup and Extended-part fees. See [JLCPCB order](#jlcpcb-order).
 
 ### Mounting
 
